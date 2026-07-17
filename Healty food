@@ -1,0 +1,93 @@
+import streamlit as st
+import random
+
+# Configuración de la página
+st.set_page_config(page_title="Healthy Food App", page_icon="🍏", layout="centered")
+
+# --- TÍTULO PRINCIPAL ---
+st.title("🍏 Healthy Food")
+st.subheader("¡Aprende, juega y mejora tus hábitos diarios!")
+
+# --- BARRA LATERAL (NAVEGACIÓN) ---
+menu = st.sidebar.radio("Ir a:", ["Inicio & Tips", "Trivia Saludable", "Mi Registro de Hábitos"])
+
+# --- SECCIÓN 1: INICIO & TIPS ---
+if menu == "Inicio & Tips":
+    st.header("📚 Aprende sobre Nutrición")
+    
+    # Tarjeta de tip del día
+    st.info("**Tip del día:** Intentar que la mitad de tu plato contenga verduras y frutas de diferentes colores asegura una gran variedad de vitaminas.")
+    
+    # Secciones informativas expandibles
+    with st.expander("💧 La importancia del Agua"):
+        st.write("""
+        El agua es vital para el funcionamiento de nuestro cuerpo. Ayuda a:
+        * Regular la temperatura corporal.
+        * Mejorar la digestión y el transporte de nutrientes.
+        * Mantener la energía y concentración durante el día.
+        """)
+        
+    with st.expander("🍎 Carbohidratos Complejos vs. Simples"):
+        st.write("""
+        * **Complejos (¡Elígelos más seguido!):** Avena, arroz integral, legumbres. Te dan energía duradera y fibra.
+        * **Simples (Consumo moderado):** Azúcar refinada, panes blancos, refrescos. Dan picos de energía cortos y hambre al poco tiempo.
+        """)
+
+# --- SECCIÓN 2: TRIVIA (JUEGO) ---
+elif menu == "Trivia Saludable":
+    st.header("🎮 Trivia: ¿Cuánto sabes de salud?")
+    
+    # Pregunta 1
+    q1 = st.radio(
+        "1. ¿Cuántas horas de sueño se recomiendan generalmente para un estilo de vida saludable en adolescentes y adultos?",
+        ["Menos de 5 horas", "Entre 7 y 9 horas", "Más de 12 horas"]
+    )
+    
+    # Pregunta 2
+    q2 = st.radio(
+        "2. ¿Cuál de estos alimentos aporta grasas saludables (insaturadas)?",
+        ["Papas fritas", "Aguacate (Palta)", "Donas glaseadas"]
+    )
+    
+    if st.button("Verificar Respuestas"):
+        puntos = 0
+        if q1 == "Entre 7 y 9 horas":
+            puntos += 1
+        if q2 == "Aguacate (Palta)":
+            puntos += 1
+            
+        if puntos == 2:
+            st.success(True)
+            st.balloons()
+            st.write("¡Excelente! Tienes los conceptos muy claros. 🌟 (2/2 puntos)")
+        elif puntos == 1:
+            st.warning("¡Buen intento! Acertaste una. Revisa los tips de la sección de Inicio para aprender más. 🍎 (1/2 puntos)")
+        else:
+            st.error("¡Oh no! Inténtalo de nuevo. La educación en salud es un camino de aprendizaje. 💧 (0/2 puntos)")
+
+# --- SECCIÓN 3: REGISTRO DE HÁBITOS ---
+elif menu == "Mi Registro de Hábitos":
+    st.header("🎯 Tus Hábitos de Hoy")
+    st.write("Marca los hábitos que vayas cumpliendo durante el día:")
+    
+    # Checkboxes interactivos
+    agua = st.checkbox("Tomar al menos 2 litros de agua")
+    fruta = st.checkbox("Comer al menos 2 porciones de fruta o verdura")
+    ejercicio = st.checkbox("Hacer 30 minutos de actividad física (caminar, bailar, entrenar)")
+    pantallas = st.checkbox("Evitar pantallas 30 minutos antes de dormir")
+    
+    # Calcular progreso
+    total_habitos = [agua, fruta, ejercicio, pantallas]
+    cumplidos = sum(total_habitos)
+    progreso = cumplidos / len(total_habitos)
+    
+    st.markdown("---")
+    st.subheader("Tu progreso de hoy:")
+    st.progress(progreso)
+    
+    if cumplidos == 4:
+        st.success("🏆 ¡Día perfecto! Has cumplido todos tus hábitos saludables de hoy.")
+    elif cumplidos > 0:
+        st.info(f"¡Vas por buen camino! Has cumplido {cumplidos} de 4 hábitos.")
+    else:
+        st.write("¡Aún estás a tiempo de empezar! Pequeños pasos hacen grandes cambios.")
